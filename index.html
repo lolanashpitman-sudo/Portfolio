@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lola Pitman">
 <meta property="og:title" content="Lola Pitman — Portfolio">
-<meta property="og:description" content="Artist, marketer and vibe coder. Brand, events, ceramics, writing, and the tools I build.">
+<meta property="og:description" content="Artist, marketer and vibe coder. Brand, events, ceramics, and the tools I build.">
 <meta property="og:url" content="https://lolapitman.com/">
 <meta property="og:image" content="https://lolapitman.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -149,7 +149,7 @@ body[data-page="home"] footer{display:none}
 /* pages: home shows hero + pills; every other route shows one section */
 body:not([data-page="home"]) .hero,body:not([data-page="home"]) .pills,body:not([data-page="home"]) .ticker{display:none}
 main > section{display:none}
-body[data-page="about"] #about,body[data-page="work"] #work,body[data-page="vibe-coded"] #ai,body[data-page="writing"] #writing,body[data-page="contact"] #contact{display:block}
+body[data-page="about"] #about,body[data-page="work"] #work,body[data-page="vibe-coded"] #ai,body[data-page="contact"] #contact{display:block}
 section.wrap{padding-top:clamp(20px,3vw,36px)}
 .shead h2{font-size:clamp(44px,7.5vw,112px)}
 .nextpage{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);margin-top:clamp(56px,8vw,112px);padding:clamp(28px,5vw,56px) 0 clamp(12px,2vw,24px)}
@@ -280,24 +280,6 @@ section.wrap{padding-top:clamp(20px,3vw,36px)}
 .build2 .lede{font-size:clamp(17px,1.5vw,20px);line-height:1.45;margin:0 0 16px;font-variation-settings:"wdth" 90}
 @media(max-width:900px){.build2{grid-template-columns:1fr}}
 
-.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px clamp(24px,5vw,80px);align-items:start}
-.essay h3{margin:8px 0 0;font-weight:900;text-transform:uppercase;line-height:.88;font-variation-settings:"wdth" 62;font-size:clamp(48px,7vw,104px)}
-.essay h3 em{font-style:normal;color:var(--acid)}
-.essay .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.45;margin:0 0 28px;color:#d6d2cb;font-variation-settings:"wdth" 90;max-width:52ch}
-@media(max-width:800px){.essay{grid-template-columns:1fr}}
-.essays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(14px,2vw,28px);margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid var(--line)}
-.post{display:flex;flex-direction:column;text-decoration:none;color:inherit}
-.post .frame{aspect-ratio:16/9;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
-.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.post:hover img,.post:focus-visible img{transform:scale(1.04)}
-.post .type{width:100%;height:100%;display:flex;align-items:flex-end;padding:16px;font-weight:900;text-transform:uppercase;line-height:.9;font-variation-settings:"wdth" 62;font-size:clamp(28px,3vw,40px);color:var(--bg);background:var(--acid);transition:background .2s;overflow-wrap:anywhere}
-.post:hover .type{background:var(--ink)}
-.post .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
-.post h4{margin:6px 0 0;font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(19px,1.6vw,22px);line-height:1.15;text-wrap:balance;transition:color .15s}
-.post:hover h4{color:var(--acid)}
-.post p{margin:6px 0 0;color:var(--dim);font-size:14.5px;line-height:1.4}
-@media(max-width:900px){.essays{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.essays{grid-template-columns:1fr}}
 
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
@@ -420,21 +402,6 @@ const PROJECTS = [
     desc:"My sketchbook grounded me in the first minutes of studio. Below are some of those groundings, including weekly \u201cSketchbook Hero\u201d assignments where we were given inspiration to create our own interpretations, as well as sketches for current projects.\n\nOne example of a prompt: \u201cIn your sketchbook, illustrate the chapter heading \u2018Week One\u2019 using hand-lettering. Take inspiration from the Paula Scher episode of Abstract: The Art of Design on Netflix and interpret her style.\u201d" },
 ];
 
-/* Substack essays, newest first. "img" is a file in images/writing/ (leave "" for a type-only card). */
-const ESSAYS = [
-  {"title": "Grandfather Time", "sub": "and his suede jacket", "date": "Nov 16, 2026", "url": "https://lolapitman.substack.com/p/grandfather-time", "img": "grandfather-time.jpg"},
-  {"title": "Pillow Talk or Panopticism?", "sub": "and the digitization of vulnerability", "date": "Oct 23, 2026", "url": "https://lolapitman.substack.com/p/pillow-talk-or-panopticism", "img": "pillow-talk-or-panopticism.jpg"},
-  {"title": "Salty Air, 70, and Sunny", "sub": "a renaissance of Swimming by Mac Miller", "date": "Oct 20, 2026", "url": "https://lolapitman.substack.com/p/salty-air-70-and-sunny", "img": "salty-air-70-and-sunny.jpg"},
-  {"title": "If Fordism Perfected Standardization, Then I Want the Keys to Flora-bama.", "sub": "", "date": "Oct 8, 2026", "url": "https://lolapitman.substack.com/p/if-fordism-perfected-standardization", "img": "if-fordism-perfected-standardization.jpg"},
-  {"title": "Nutella Over Peanut Butter", "sub": "and which type of bread to spread it on", "date": "Sep 28, 2026", "url": "https://lolapitman.substack.com/p/nutella-over-peanut-butter", "img": "nutella-over-peanut-butter.jpg"},
-  {"title": "22 notes for my 22nd.", "sub": "In no apparent order and take all with a grain of salt.", "date": "Sep 9, 2026", "url": "https://lolapitman.substack.com/p/22-notes-for-my-22nd", "img": "22-notes-for-my-22nd.jpg"},
-  {"title": "Building Sandcastles Over the Line in the Sand", "sub": "and it doesn't look good for the horses either", "date": "Aug 23, 2026", "url": "https://lolapitman.substack.com/p/building-sandcastles-over-the-line", "img": "building-sandcastles-over-the-line.jpg"},
-  {"title": "Turning the Water in the Glass to Ice.", "sub": "The Emma to my Cleo, the Cancer to my Virgo.", "date": "Aug 16, 2026", "url": "https://lolapitman.substack.com/p/turning-the-water-in-the-glass-to", "img": "turning-the-water-in-the-glass-to.jpg"},
-  {"title": "Margaritas and Grief. A Holy Combination.", "sub": "", "date": "Jul 29, 2026", "url": "https://lolapitman.substack.com/p/margaritas-and-grief-a-holy-combination", "img": "margaritas-and-grief-a-holy-combination.jpg"},
-  {"title": "How big is New York really?", "sub": "The deli on my corner has no line and my past isn’t going to jump out of that pot hole.", "date": "Jul 23, 2026", "url": "https://lolapitman.substack.com/p/how-big-is-new-york-really", "img": "how-big-is-new-york-really.jpg"},
-  {"title": "#abroadchangedme", "sub": "and im craving a crisp glass of Riesling", "date": "Jul 23, 2026", "url": "https://lolapitman.substack.com/p/abroadchangedme", "img": "abroadchangedme.jpg"},
-  {"title": "Who am I?", "sub": "Probably water, molecules, and my ancestors, sprinkled with crash outs, haircuts, and advice from my loved ones.", "date": "Jul 23, 2026", "url": "https://lolapitman.substack.com/p/who-am-i", "img": "who-am-i.jpg"}
-];
 </script>
 
 <header class="bar">
@@ -443,7 +410,6 @@ const ESSAYS = [
     <nav class="navpills" aria-label="Sections">
       <a href="#/work" data-nav="work" style="--c:var(--acid)">Work</a>
       <a href="#/vibe-coded" data-nav="vibe-coded" style="--c:#65a5d6">Vibe Coded</a>
-      <a href="#/writing" data-nav="writing" style="--c:#feda1d">Writing</a>
       <a href="#/about" data-nav="about" style="--c:#f1e3c6">About</a>
       <a href="#/contact" data-nav="contact" class="ink">Contact</a>
     </nav>
@@ -462,7 +428,6 @@ const ESSAYS = [
       <nav class="homenav" aria-label="Sections">
         <a href="#/work" style="--c:var(--acid)"><i></i><b>Work</b><span class="lab" id="hn-work">Projects</span><em>→</em></a>
         <a href="#/vibe-coded" style="--c:#65a5d6"><i></i><b>Vibe Coded</b><span class="lab">Tools I’ve built</span><em>→</em></a>
-        <a href="#/writing" style="--c:#feda1d"><i></i><b>Writing</b><span class="lab" id="hn-writing">Essays</span><em>→</em></a>
         <a href="#/about" style="--c:#f1e3c6"><i></i><b>About</b><span class="lab">Experience &amp; tools</span><em>→</em></a>
         <a href="#/contact" style="--c:var(--ink)"><i></i><b>Contact</b><span class="lab">Say hi</span><em>→</em></a>
       </nav>
@@ -479,7 +444,7 @@ const ESSAYS = [
   <!-- ABOUT -->
   <section id="about" class="wrap">
     <div class="shead">
-      <span class="lab num">04</span>
+      <span class="lab num">03</span>
       <h2>About</h2>
       <span class="lab">Experience &amp; tools</span>
     </div>
@@ -568,30 +533,10 @@ const ESSAYS = [
   </section>
 
 
-  <!-- WRITING -->
-  <section id="writing" class="wrap">
-    <div class="shead">
-      <span class="lab num">03</span>
-      <h2>Writing</h2>
-      <span class="lab">Substack</span>
-    </div>
-    <div class="essay rise">
-      <div>
-        <span class="lab">Personal essays · Ongoing</span>
-        <h3>My Mother’s<br><em>Daughter</em></h3>
-      </div>
-      <div>
-        <p class="lede"><i>My Mother’s Daughter</i> is a personal essay Substack written by me. Born and raised in Brooklyn, I write about the moments that shape who I am: a semester abroad in Vienna, friendships, family, grief, and the uncertainty of life after graduation. Each essay is personal and observational, with plenty of humor and a few contradictions along the way. The name comes from the ways I am my mother’s daughter, in all its forms. New essays are posted regularly.</p>
-        <a class="btn" href="https://substack.com/@lolapitman" target="_blank" rel="noopener">Read on Substack →</a>
-      </div>
-    </div>
-    <div class="essays" id="essays"></div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact" class="wrap contact">
     <div class="shead">
-      <span class="lab num">05</span>
+      <span class="lab num">04</span>
       <h2>Contact</h2>
       <span class="lab">Say hi</span>
     </div>
@@ -599,7 +544,6 @@ const ESSAYS = [
     <p class="lab" style="margin-top:20px">lolanashpitman@gmail.com</p>
     <div class="links">
       <a class="btn ghost" href="https://www.linkedin.com/in/lolapitman/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://substack.com/@lolapitman" target="_blank" rel="noopener">Substack</a>
       <a class="btn ghost" href="https://www.instagram.com/eatswithlol/" target="_blank" rel="noopener">Food Instagram</a>
       <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </div>
@@ -640,13 +584,13 @@ toTop();
 addEventListener("load", toTop);                                   // after images/fonts settle
 addEventListener("pageshow", e => { if (e.persisted) toTop(); });  // back/forward cache (Safari, phones)
 
-/* section pages: #/about, #/work, #/vibe-coded, #/writing, #/contact (home = no hash) */
-const PAGES = { about:"about", work:"work", "vibe-coded":"ai", writing:"writing", contact:"contact" };
-const TITLES = { about:"About", work:"Work", "vibe-coded":"Vibe Coded", writing:"Writing", contact:"Contact" };
+/* section pages: #/about, #/work, #/vibe-coded, #/contact (home = no hash) */
+const PAGES = { about:"about", work:"work", "vibe-coded":"ai", contact:"contact" };
+const TITLES = { about:"About", work:"Work", "vibe-coded":"Vibe Coded", contact:"Contact" };
 document.querySelectorAll("main > section").forEach(sec => {
   sec.prepend(Object.assign(document.createElement("a"), { className:"back", href:"#/", textContent:"← Home" }));
 });
-const FLOW = ["work","vibe-coded","writing","about","contact"];
+const FLOW = ["work","vibe-coded","about","contact"];
 FLOW.forEach(name => {
   const nav = endNav(name);
   nav.classList.add("pageend");
@@ -749,16 +693,6 @@ function layoutGrid(){
 layoutGrid();
 Promise.all(cards.map(c => c.querySelector("img").decode().catch(()=>{}))).then(layoutGrid);
 
-/* essays */
-$("#essays").innerHTML = ESSAYS.map((e,i) => `
-  <a class="post rise" href="${esc(e.url)}" target="_blank" rel="noopener">
-    <div class="frame">${e.img ? `<img src="images/writing/${esc(e.img)}" alt="" loading="lazy">` : `<div class="type">${esc(e.title)}</div>`}</div>
-    <div class="meta"><span class="lab" style="color:var(--acid)">${pad(ESSAYS.length-i)}</span><span class="lab">${esc(e.date)}</span></div>
-    <h4>${esc(e.title)}</h4>
-    ${e.sub ? `<p>${esc(e.sub)}</p>` : ""}
-  </a>`).join("");
-$("#writing .shead .lab:last-child").textContent = `${ESSAYS.length} essays`;
-$("#hn-writing").textContent = `${ESSAYS.length} essays`;
 
 /* filters */
 const kinds = ["all", ...new Set(PROJECTS.map(p => p.kind))];
