@@ -238,11 +238,12 @@ section.wrap{padding-top:clamp(20px,3vw,36px)}
 .pv .shots + .psec{margin-top:clamp(40px,6vw,88px)}
 .psec-text{margin:0 0 clamp(18px,2.4vw,32px);max-width:62ch;color:#d6d2cb;font-size:clamp(16px,1.35vw,19px);line-height:1.5}
 .socialrows{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);padding-bottom:40px}
+.srow-lab{display:block;color:var(--acid);margin-top:clamp(10px,1.6vw,24px)}
 .srow{display:flex;gap:clamp(12px,1.6vw,22px)}
 .sitem{min-width:0;background:var(--bg2)}
 .sitem img,.sitem video{display:block;width:100%;height:auto;object-fit:cover}
 @media(max-width:640px){.srow{flex-direction:column}.sitem{flex:none!important}}
-.floaty{position:relative;aspect-ratio:3/2;margin:0 0 clamp(28px,4vw,56px);overflow:hidden}
+.floaty{position:relative;aspect-ratio:3/2;max-width:1100px;margin:0 auto clamp(28px,4vw,56px);overflow:hidden}
 .floaty img{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 @media(max-width:640px){.floaty{aspect-ratio:auto;height:560px}.floaty img{left:var(--mx);top:var(--my);width:var(--mw)}}
 .pv .shots{display:flex;gap:clamp(12px,1.6vw,22px);align-items:flex-start;padding-bottom:40px}
@@ -345,9 +346,12 @@ const PROJECTS = [
       hero:"hoodie.jpg",
       text:"For our fall merch drop, we teamed up with AdWorks and TU Fashion, Tulane\u2019s student ad agency and fashion organization. The content covers the whole drop: behind the scenes at the shoot, the new hoodies out on campus, and our hand-cut designs turned into stickers.",
       /* each row's items share one height; r = width / height, so nothing is cropped */
+      /* label = small heading above a group; max = how wide the row may get */
       rows:[
-        [ {v:"social/video-1.mp4", poster:"social/video-1-poster.jpg", r:9/16}, {v:"social/video-2.mp4", poster:"social/video-2-poster.jpg", r:9/16}, {src:"social/photo-2.jpg", r:3/4} ],
-        [ {src:"social/photo-1.jpg", r:4/3}, {src:"social/photo-3.jpg", r:4/3}, {src:"social/photo-4.jpg", r:4/3} ]
+        { label:"Social content", max:"600px", items:[ {v:"social/video-1.mp4", poster:"social/video-1-poster.jpg", r:9/16}, {v:"social/video-2.mp4", poster:"social/video-2-poster.jpg", r:9/16} ] },
+        { items:[ {src:"social/film-1.jpg", r:2000/1338}, {src:"social/film-2.jpg", r:1338/2000}, {src:"social/film-3.jpg", r:2000/1338} ] },
+        { items:[ {src:"social/film-4.jpg", r:2000/1338}, {src:"social/film-5.jpg", r:2000/1338}, {src:"social/film-6.jpg", r:2000/1338} ] },
+        { label:"Behind the scenes", items:[ {src:"behind-the-scenes/photo-1.jpg", r:4/3}, {src:"behind-the-scenes/photo-2.jpg", r:3/4}, {src:"behind-the-scenes/photo-3.jpg", r:4/3}, {src:"behind-the-scenes/photo-4.jpg", r:4/3} ] }
       ]
     },
     /* floating cutouts on black: x/y = centre (%), w = width (% of section), r = tilt; m* = phone layout */
@@ -737,9 +741,9 @@ function route(){
     ${p.social ? `<div class="psec"><span class="lab">02</span><h3>${esc(p.sections[1])}</h3></div>
       ${p.social.text ? `<p class="psec-text">${esc(p.social.text)}</p>` : ""}
       ${p.social.hero ? `<button class="bannershot" data-j="${p.images.indexOf(p.social.hero)}" aria-label="View ${esc(p.title)} merch mockup"><img src="${src(p,p.social.hero)}" alt="${esc(p.title)} hoodie mockup, front and back"></button>` : ""}
-      <div class="socialrows">${p.social.rows.map(row => `<div class="srow">${row.map(m => m.v
+      <div class="socialrows">${p.social.rows.map(row => `${row.label ? `<span class="lab srow-lab">${esc(row.label)}</span>` : ""}<div class="srow"${row.max ? ` style="max-width:${row.max}"` : ""}>${row.items.map(m => m.v
         ? `<div class="sitem" style="flex:${m.r}"><video src="${src(p,m.v)}" poster="${src(p,m.poster)}" muted autoplay loop playsinline preload="metadata" style="aspect-ratio:${m.r}"></video></div>`
-        : `<div class="sitem" style="flex:${m.r}"><img src="${src(p,m.src)}" alt="${esc(p.title)} social content" loading="lazy" style="aspect-ratio:${m.r}"></div>`).join("")}</div>`).join("")}</div>` : ""}
+        : `<div class="sitem" style="flex:${m.r}"><img src="${src(p,m.src)}" alt="${esc(p.title)} merch drop, behind the scenes" loading="lazy" style="aspect-ratio:${m.r}"></div>`).join("")}</div>`).join("")}</div>` : ""}
     <a class="next" href="#/${esc(nx.slug)}"><span class="lab">Next project →</span><b>${esc(nx.title)}</b></a>
     ${endNav("").outerHTML}`;
   pv.classList.add("open"); document.body.style.overflow="hidden"; pv.scrollTop = 0;
@@ -750,7 +754,7 @@ function route(){
 }
 /* masonry that keeps reading order: each image goes into the currently shortest column */
 function layoutShots(shots){
-  const btns = shots._btns, n = innerWidth > 760 && btns.length > 1 ? 2 : 1;
+  const btns = shots._btns, n = innerWidth > 1100 && btns.length > 2 ? 3 : innerWidth > 760 && btns.length > 1 ? 2 : 1;
   const cols = Array.from({length:n}, () => Object.assign(document.createElement("div"), {className:"col"}));
   const h = new Array(n).fill(0);
   btns.forEach(b => {
@@ -789,5 +793,11 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".rise").forEach(el => io.observe(el));
 route();
 </script>
+<!-- visitor counting (GoatCounter: no cookies). Each page, including #/project pages, counts as its own path. -->
+<script>
+  function gcCount(){ if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname + location.hash, title: document.title }); }
+  addEventListener("hashchange", () => setTimeout(gcCount, 300));
+</script>
+<script data-goatcounter="https://lolapitman.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js" onload="gcCount()"></script>
 </body>
 </html>
