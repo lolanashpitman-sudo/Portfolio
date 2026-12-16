@@ -232,6 +232,14 @@ section.wrap{padding-top:clamp(20px,3vw,36px)}
 .pv .desc .credit{color:var(--ink);margin-top:1.4em}
 .pv .bannershot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin:0 0 clamp(12px,1.6vw,22px)}
 .pv .bannershot img{width:100%;height:auto;display:block}
+.brandgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:center;margin:0}
+.brandgrid .floaty{margin:0;max-width:none}
+.brandgrid .side{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px)}
+.brandgrid .side button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.brandgrid .side img{display:block;width:100%;height:auto}
+.merchintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);align-items:center;margin:0 0 clamp(18px,2.4vw,32px)}
+.merchintro .psec-text,.merchintro .bannershot{margin:0}
+@media(max-width:800px){.brandgrid,.merchintro{grid-template-columns:1fr}}
 .psec{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:clamp(16px,2vw,24px);margin:clamp(8px,2vw,20px) 0 clamp(16px,2.4vw,32px)}
 .psec .lab{color:var(--acid)}
 .psec h3{margin:0;font-weight:900;text-transform:uppercase;line-height:.9;font-variation-settings:"wdth" 70;font-size:clamp(28px,3.4vw,52px)}
@@ -340,7 +348,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;p
 <script>
 const PROJECTS = [
   { slug:"crawfest-2027", title:"Crawfest \u201927", kind:"brand", cover:"hoodie.jpg", role:"Marketing Director · Crawfest 2027",
-    images:["logo-cutout.jpg","palette.jpg","hoodie.jpg"], banner:"logo-cutout.jpg",
+    images:["logo-cutout.jpg","palette.jpg","hoodie.jpg"],
+    /* shown beside the icons, stacked: logo over palette */
+    side:[ {src:"logo-cutout.jpg", alt:"logo"}, {src:"palette.jpg", alt:"color palette"} ],
     sections:["Brand guidelines", "Fall Merchandise Drop"],
     social:{
       hero:"hoodie.jpg",
@@ -367,31 +377,31 @@ const PROJECTS = [
   { slug:"blackbird-labs", title:"Blackbird Labs", kind:"brand", cover:"cover.jpg", role:"Loyalty & Experiential Intern · Summer 2026 · New York",
     images:["05.jpg","01.jpg","03.jpg","04.jpg","02.jpg","06.jpg"],
     blurb:"Loyalty & experiential at the rewards company for people who love restaurants. Brand mockups in Figma.",
-    desc:"During Summer 2026, I was the Loyalty & Experiential Intern at Blackbird Labs in New York. Blackbird is the loyalty company that rewards people who love restaurants, featured in The New York Times, Fast Company, and Time for its innovative design and transformative payments experience.\n\nI led brand activation for the F&F x Blackbird Pizza Sessions, a three-dinner partnership series featuring Chris Bianco, Wylie Dufresne, and Lucali. Each dinner hosted around 125 guests and sold out every time. I managed vendor contracts and the event budget; handled the run of show, ticketing, timelines, setup, and walk-throughs; and designed signage, invitations, napkins, and branded apparel for the events. I also built a go-to-market playbook for a new customer acquisition channel.\n\nBelow are brand and merchandise mockups I designed in Figma: wordmarks, the \u201cRichest Rewards in Dining\u201d mark, staff tees, coasters, and napkins." },
+    desc:"As the Loyalty & Experiential Intern at Blackbird Labs, the restaurant loyalty company featured in The New York Times, Fast Company, and Time, I led brand activation for the F&F x Blackbird Pizza Sessions: three sold-out dinners of about 125 guests each, featuring Chris Bianco, Wylie Dufresne, and Lucali. I managed vendor contracts, the budget, and the run of show; designed signage, invitations, napkins, and branded apparel; and built a go-to-market playbook for a new customer acquisition channel.\n\nBelow are brand and merchandise mockups I designed in Figma: wordmarks, the \u201cRichest Rewards in Dining\u201d mark, staff tees, coasters, and napkins." },
   { slug:"crawfest-2026", title:"Crawfest \u201926", kind:"brand", cover:"01.jpg", role:"PR & Outreach Manager · Crawfest 2026",
     images:["01.jpg","03.jpg","02.jpg","04.jpg"],
     blurb:"Months of activations and a five-day \u201cCraw Week\u201d building to a sold-out, 10,000-ticket festival.",
-    desc:"Continuing my work as PR and Outreach Manager, I built on last year\u2019s foundation at one of the nation\u2019s largest student-run festivals to expand our outreach and campus presence. This year, I led the planning and execution of daily \u201cCraw Week\u201d activations in the lead-up to the festival, creating consistent, high-impact moments that generated excitement across Tulane and the New Orleans community. My work focused on bringing the festival to life through organic, engaging touchpoints that built momentum ahead of the festival.\n\nCraw Week ran for the five days leading up to festival Saturday, with multiple activations every day, on top of months of activations beforehand. I worked under the Marketing Director alongside four teammates, and we sold out all 10,000 tickets.\n\nBelow are some of the events and content I used to promote the 2026 festival." },
+    desc:"As PR and Outreach Manager, I led daily \u201cCraw Week\u201d activations in the five days before the festival, on top of months of campus events beforehand. Working under the Marketing Director with four teammates, we sold out all 10,000 tickets.\n\nBelow are some of the events and content I used to promote the 2026 festival." },
   { slug:"cmm", title:"CMM", kind:"brand", cover:"02.jpg", role:"Lifestyle PR & Influencer Marketing Intern · Summer 2024 · New York",
     images:["02.jpg","01.jpg","03.jpg"],
     blurb:"Lifestyle PR & Influencer Marketing Intern, Summer 2024. Work for Hustle Butter and GoGlow.",
-    desc:"During Summer 2024, I served as a Lifestyle PR & Influencer Marketing Intern at CMM, an integrated communications agency focused on beauty and lifestyle brands. I supported campaigns for clients such as Dial, Snuggle, European Wax Center, La Roche-Posay, and JooY. Below are examples of my work with Hustle Butter and GoGlow." },
+    desc:"During Summer 2024, I was a Lifestyle PR & Influencer Marketing Intern at CMM, a communications agency for beauty and lifestyle brands, supporting clients such as Dial, Snuggle, European Wax Center, La Roche-Posay, and JooY. Below is my work for Hustle Butter and GoGlow." },
   { slug:"crawfest-2025", title:"Crawfest \u201925", kind:"brand", cover:"01.jpg", role:"PR & Outreach Manager · Crawfest 2025",
     images:["01.jpg","03.jpg","02.jpg","05.jpg","04.jpg"],
     blurb:"PR and partnerships for one of the largest student-run festivals in the country.",
-    desc:"As PR and Outreach Manager for Crawfest 2025, one of the largest student-run festivals in the country, I pitched and secured promotional partnerships with local media and brands, including The Gambit, Aramark, and New Orleans influencers. I partnered with the marketing team on branding campaigns to keep messaging consistent for 10,000+ attendees.\n\nBelow are the menu, posters, ticketing banner, and promos from that year." },
+    desc:"As PR and Outreach Manager for one of the country\u2019s largest student-run festivals, I secured promotional partnerships with The Gambit, Aramark, and New Orleans influencers, and worked with the marketing team to keep messaging consistent for 10,000+ attendees.\n\nBelow are the menu, posters, ticketing banner, and promos from that year." },
   { slug:"adobe-creative-and-canva-projects", title:"Collage & Editorial", kind:"brand", cover:"03.jpg",
     images:["03.jpg","02.jpg","08.jpg","11.jpg","12.jpg","09.jpg","10.jpg","07.jpg","01.jpg","06.jpg","05.jpg","04.jpg"],
     blurb:"Collage, monthly covers, editorial spreads, and type experiments in Adobe Creative Cloud and Canva.",
-    desc:"Below is my journey with Adobe Creative Cloud and other online platforms such as Canva, blending hands-on work and artistic exploration. Through these experiences, I\u2019ve honed my skills across various design platforms and discovered new creative possibilities." },
+    desc:"Collage, monthly covers, editorial spreads, and type experiments, made in Adobe Creative Cloud and Canva. Moving between these tools taught me to blend hands-on and digital work." },
   { slug:"ceramics", title:"Ceramics", kind:"studio", cover:"07.jpg",
     images:["07.jpg","02.jpg","03.jpg","05.jpg","06.jpg","01.jpg"],
     blurb:"A creative outlet and a connection to my grandfather, who passed his love of clay on to me.",
-    desc:"Fostered by a special bond with my grandfather, my love for ceramics has become both a creative outlet and a meaningful connection to him. Working with clay gives me a space where I can express myself while staying close to him, even as he navigates the challenges of Alzheimer\u2019s. Through this shared passion, I\u2019ve inherited not only his love for ceramics but also his enduring wisdom, which continues to shape and inspire me.\n\nEvery time I step into the studio, I\u2019m reminded of him, as the space itself feels just like he does\u2014dependable, constant, and always a place where I belong." },
+    desc:"My love of ceramics comes from my grandfather, who passed his passion for clay on to me. Working with clay keeps me close to him as he navigates Alzheimer\u2019s, and the studio feels just like he does: dependable, constant, and always a place where I belong." },
   { slug:"mapping", title:"Mapping", kind:"studio", cover:"06.jpg", role:"New York City",
     images:["01.jpg","02.jpg","03.jpg","07.jpg","04.jpg","05.jpg","06.jpg"],
     blurb:"Mapping New York City from collage to four materials to a final relief made entirely of paper.",
-    desc:"This project maps my hometown of New York City through various elements, starting with an exploration of collage. I then identified four categories of land or structure and rendered them using four different materials. The project evolved through several iterations, first using monochromatic materials, and ultimately culminating in a final version made entirely of paper.\n\nThis final iteration explored the translation of land and structure through the manipulation of a single material. Along the way, I created many prototypes, some of which are pictured here." },
+    desc:"This project maps my hometown of New York City, starting with collage and then rendering four categories of land and structure in four different materials. Over several iterations, it became a single relief made entirely of paper. Some of the prototypes along the way are pictured here." },
   { slug:"backpack-iterations", title:"Backpack Iterations", kind:"studio", cover:"01.jpg",
     images:["04.jpg","05.jpg","01.jpg","02.jpg","03.jpg"],
     blurb:"From recycled cardboard and duct tape to a final design, across four rounds of iteration.",
@@ -399,11 +409,11 @@ const PROJECTS = [
   { slug:"munari-dot", title:"Munari Dot", kind:"studio", cover:"02.jpg",
     images:["03.jpg","02.jpg","01.jpg","04.jpg","07.jpg","08.jpg","05.jpg","06.jpg","09.jpg","10.jpg","11.jpg"],
     blurb:"Ten random dots, read ten different ways: a series on imagination and interpretation.",
-    desc:"The game Munari plays with dots and lines highlights the power of imagination and interpretation. On one page, the pattern presented itself to me as a skyline; on others, as a wall of vines, a bowl of my mother\u2019s soup, or a radial plan. In each case, the pattern varies dramatically based on the context and how it\u2019s read. I engaged with this idea by creating a series of drawings with the same dots but different interpretations. I began with ten randomly spaced dots." },
+    desc:"Bruno Munari\u2019s game with dots and lines shows how much a pattern depends on how it\u2019s read. Starting with ten randomly spaced dots, I made a series of drawings that read the same dots as a skyline, a wall of vines, a bowl of my mother\u2019s soup, or a radial plan." },
   { slug:"sketchbook", title:"Sketchbook", kind:"studio", cover:"06.jpg",
     images:["06.jpg","04.jpg","03.jpg","02.jpg","05.jpg","01.jpg"],
     blurb:"Groundings from the first minutes of studio, including weekly \u201cSketchbook Hero\u201d prompts.",
-    desc:"My sketchbook grounded me in the first minutes of studio. Below are some of those groundings, including weekly \u201cSketchbook Hero\u201d assignments where we were given inspiration to create our own interpretations, as well as sketches for current projects.\n\nOne example of a prompt: \u201cIn your sketchbook, illustrate the chapter heading \u2018Week One\u2019 using hand-lettering. Take inspiration from the Paula Scher episode of Abstract: The Art of Design on Netflix and interpret her style.\u201d" },
+    desc:"My sketchbook grounded me in the first minutes of studio. Below are sketches for current projects and weekly \u201cSketchbook Hero\u201d prompts, like hand-lettering a \u201cWeek One\u201d chapter heading in the style of Paula Scher." },
 ];
 
 </script>
@@ -735,12 +745,12 @@ function route(){
       <div class="desc">${p.desc.split("\n\n").map(t => `<p>${esc(t)}</p>`).join("")}${p.credit ? `<p class="credit lab">${esc(p.credit)}</p>` : ""}</div>
     </header>
     ${p.sections ? `<div class="psec"><span class="lab">01</span><h3>${esc(p.sections[0])}</h3></div>` : ""}
-    ${p.float ? `<div class="floaty" aria-label="${esc(p.title)} brand assets">${p.float.map((f,k) => `<img src="${src(p,f.src)}" alt="" style="--x:${f.x}%;--y:${f.y}%;--w:${f.w}%;--r:${f.r}deg;--mx:${f.mx}%;--my:${f.my}%;--mw:${f.mw}%;--d:${(-k*1.3).toFixed(1)}s;--t:${(6+k%3).toFixed(1)}s">`).join("")}</div>` : ""}
+    ${p.side ? `<div class="brandgrid">` : ""}${p.float ? `<div class="floaty" aria-label="${esc(p.title)} brand assets">${p.float.map((f,k) => `<img src="${src(p,f.src)}" alt="" style="--x:${f.x}%;--y:${f.y}%;--w:${f.w}%;--r:${f.r}deg;--mx:${f.mx}%;--my:${f.my}%;--mw:${f.mw}%;--d:${(-k*1.3).toFixed(1)}s;--t:${(6+k%3).toFixed(1)}s">`).join("")}</div>` : ""}${p.side ? `<div class="side">${p.side.map(m => `<button data-j="${p.images.indexOf(m.src)}" aria-label="View ${esc(p.title)} ${esc(m.alt)}"><img src="${src(p,m.src)}" alt="${esc(p.title)} ${esc(m.alt)}"></button>`).join("")}</div></div>` : ""}
     ${p.banner ? `<button class="bannershot" data-j="${p.images.indexOf(p.banner)}" aria-label="View ${esc(p.title)} logo"><img src="${src(p,p.banner)}" alt="${esc(p.title)} logo"></button>` : ""}
-    <div class="shots">${p.images.map((f,j) => (f === p.banner || f === p.social?.hero) ? "" : `<button data-j="${j}" aria-label="View image ${j+1} of ${p.images.length}"><img src="${src(p,f)}" alt="${esc(p.title)}, image ${j+1}"></button>`).join("")}</div>
+    <div class="shots">${p.images.map((f,j) => (f === p.banner || f === p.social?.hero || p.side?.some(m => m.src === f)) ? "" : `<button data-j="${j}" aria-label="View image ${j+1} of ${p.images.length}"><img src="${src(p,f)}" alt="${esc(p.title)}, image ${j+1}"></button>`).join("")}</div>
     ${p.social ? `<div class="psec"><span class="lab">02</span><h3>${esc(p.sections[1])}</h3></div>
-      ${p.social.text ? `<p class="psec-text">${esc(p.social.text)}</p>` : ""}
-      ${p.social.hero ? `<button class="bannershot" data-j="${p.images.indexOf(p.social.hero)}" aria-label="View ${esc(p.title)} merch mockup"><img src="${src(p,p.social.hero)}" alt="${esc(p.title)} hoodie mockup, front and back"></button>` : ""}
+      <div class="${p.social.hero ? "merchintro" : ""}">${p.social.text ? `<p class="psec-text">${esc(p.social.text)}</p>` : ""}
+      ${p.social.hero ? `<button class="bannershot" data-j="${p.images.indexOf(p.social.hero)}" aria-label="View ${esc(p.title)} merch mockup"><img src="${src(p,p.social.hero)}" alt="${esc(p.title)} hoodie mockup, front and back"></button>` : ""}</div>
       <div class="socialrows">${p.social.rows.map(row => `${row.label ? `<span class="lab srow-lab">${esc(row.label)}</span>` : ""}<div class="srow"${row.max ? ` style="max-width:${row.max}"` : ""}>${row.items.map(m => m.v
         ? `<div class="sitem" style="flex:${m.r}"><video src="${src(p,m.v)}" poster="${src(p,m.poster)}" muted autoplay loop playsinline preload="metadata" style="aspect-ratio:${m.r}"></video></div>`
         : `<div class="sitem" style="flex:${m.r}"><img src="${src(p,m.src)}" alt="${esc(p.title)} merch drop, behind the scenes" loading="lazy" style="aspect-ratio:${m.r}"></div>`).join("")}</div>`).join("")}</div>` : ""}
