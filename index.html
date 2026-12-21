@@ -358,8 +358,7 @@ const PROJECTS = [
       /* each row's items share one height; r = width / height, so nothing is cropped */
       /* label = small heading above a group; max = how wide the row may get */
       rows:[
-        { label:"Social content", max:"600px", items:[ {v:"/crawfest-2027/social/video-1.mp4", poster:"/crawfest-2027/social/video-1-poster.jpg", r:9/16}, {v:"/crawfest-2027/social/video-2.mp4", poster:"/crawfest-2027/social/video-2-poster.jpg", r:9/16} ] },
-        { items:[ {src:"/crawfest-2027/social/film-1.jpg", r:2000/1338}, {src:"/crawfest-2027/social/film-2.jpg", r:1338/2000}, {src:"/crawfest-2027/social/film-3.jpg", r:2000/1338} ] },
+        { label:"Social content", items:[ {src:"/crawfest-2027/social/collab-post.jpg", r:1080/1920}, {src:"/crawfest-2027/social/film-1.jpg", r:2000/1338}, {src:"/crawfest-2027/social/film-2.jpg", r:1338/2000}, {src:"/crawfest-2027/social/film-3.jpg", r:2000/1338} ] },
         { items:[ {src:"/crawfest-2027/social/film-4.jpg", r:2000/1338}, {src:"/crawfest-2027/social/film-5.jpg", r:2000/1338}, {src:"/crawfest-2027/social/film-6.jpg", r:2000/1338} ] },
         { label:"Behind the scenes", items:[ {src:"/crawfest-2027/behind-the-scenes/photo-1.jpg", r:4/3}, {src:"/crawfest-2027/behind-the-scenes/photo-2.jpg", r:3/4}, {src:"/crawfest-2027/behind-the-scenes/photo-3.jpg", r:4/3}, {src:"/crawfest-2027/behind-the-scenes/photo-4.jpg", r:4/3} ] }
       ]
@@ -678,7 +677,7 @@ const src = (p,f) => f.startsWith("/") ? f.slice(1) : `images/${p.slug}/${f}`;
 grid.innerHTML = PROJECTS.map((p,i) => `
   <a class="proj rise" href="#/${esc(p.slug)}" data-kind="${esc(p.kind)}">
     <div class="frame">
-      <img src="${src(p, p.cover||p.images[0])}" alt="${esc(p.title)}, cover image">
+      <img src="${src(p, p.cover||p.images[0])}" decoding="async" alt="${esc(p.title)}, cover image">
       <span class="count mono">${pad(p.images.length)} imgs</span>
     </div>
     <div class="row">
